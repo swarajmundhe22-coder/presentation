@@ -1,0 +1,165 @@
+/* ============================================================
+   PCM Design System - CSS Custom Properties
+   01_pcm-variables.css - LOAD FIRST
+   ============================================================ */
+
+/* === DARK THEME (default) === */
+:root,
+[data-theme="dark"],
+.theme-dark {
+  --pcm-brand-primary: #1a1a2e;
+  --pcm-brand-accent: #c9a227;
+  --pcm-brand-accent-hover: #d4b03a;
+  --pcm-brand-accent-pressed: #b8921e;
+  --pcm-brand-accent-glow: rgba(201, 162, 39, 0.25);
+
+  --pcm-bg-page: #0f0f1a;
+  --pcm-bg-surface: #1a1a2e;
+  --pcm-bg-surface-elevated: #16213e;
+  --pcm-bg-input: #0f0f1a;
+  --pcm-bg-hover: #1e1e32;
+  --pcm-bg-active: #252540;
+  --pcm-bg-table-header: #16213e;
+
+  --pcm-border-default: #2a2a3e;
+  --pcm-border-subtle: #1e1e32;
+  --pcm-border-accent: #c9a227;
+
+  --pcm-text-primary: #ffffff;
+  --pcm-text-secondary: #e0e0e0;
+  --pcm-text-tertiary: #aaaaaa;
+  --pcm-text-muted: #6c757d;
+  --pcm-text-on-accent: #1a1a2e;
+  --pcm-text-on-danger: #ffffff;
+
+  --pcm-color-success: #28a745;
+  --pcm-color-warning: #fd7e14;
+  --pcm-color-danger: #dc3545;
+  --pcm-color-info: #007bff;
+
+  --pcm-badge-critical-bg: rgba(220, 53, 69, 0.15);
+  --pcm-badge-high-bg: rgba(253, 126, 20, 0.15);
+  --pcm-badge-moderate-bg: rgba(201, 162, 39, 0.15);
+  --pcm-badge-moderate-text: #d4b03a;
+  --pcm-badge-low-bg: rgba(40, 167, 69, 0.15);
+
+  --pcm-gradient-header: linear-gradient(135deg, #1a1a2e, #16213e);
+  --pcm-gradient-page: linear-gradient(180deg, #0f0f1a 0%, #0a0a14 100%);
+
+  --pcm-shadow-card: none;
+  --pcm-shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --pcm-shadow-modal: 0 8px 40px rgba(0, 0, 0, 0.6);
+  --pcm-shadow-glow: 0 0 20px rgba(201, 162, 39, 0.15);
+
+  --pcm-overlay: rgba(0, 0, 0, 0.7);
+  --pcm-scrollbar-track: #1a1a2e;
+  --pcm-scrollbar-thumb: #c9a227;
+}
+
+/* === LIGHT THEME === */
+[data-theme="light"],
+.theme-light {
+  --pcm-brand-primary: #1a1a2e;
+  --pcm-brand-accent: #b8921e;
+  --pcm-brand-accent-hover: #a6831a;
+  --pcm-brand-accent-pressed: #947516;
+  --pcm-brand-accent-glow: rgba(184, 146, 30, 0.2);
+
+  --pcm-bg-page: #f0f2f7;
+  --pcm-bg-surface: #ffffff;
+  --pcm-bg-surface-elevated: #ffffff;
+  --pcm-bg-input: #f5f6fa;
+  --pcm-bg-hover: #edf0f5;
+  --pcm-bg-active: #e2e5ec;
+  --pcm-bg-table-header: #1a1a2e;
+
+  --pcm-border-default: #d5d8e0;
+  --pcm-border-subtle: #e8eaef;
+  --pcm-border-accent: #b8921e;
+
+  --pcm-text-primary: #1a1a2e;
+  --pcm-text-secondary: #2d2d3f;
+  --pcm-text-tertiary: #555566;
+  --pcm-text-muted: #7a7a8a;
+  --pcm-text-on-accent: #ffffff;
+  --pcm-text-on-danger: #ffffff;
+
+  --pcm-color-success: #1a8a38;
+  --pcm-color-warning: #e06e00;
+  --pcm-color-danger: #c03030;
+  --pcm-color-info: #0062cc;
+
+  --pcm-badge-critical-bg: rgba(192, 48, 48, 0.1);
+  --pcm-badge-high-bg: rgba(224, 110, 0, 0.1);
+  --pcm-badge-moderate-bg: rgba(184, 146, 30, 0.1);
+  --pcm-badge-moderate-text: #947516;
+  --pcm-badge-low-bg: rgba(26, 138, 56, 0.1);
+
+  --pcm-gradient-header: linear-gradient(135deg, #1a1a2e 0%, #2a2a4e 100%);
+  --pcm-gradient-page: linear-gradient(180deg, #f0f2f7 0%, #e8eaef 100%);
+
+  --pcm-shadow-card: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --pcm-shadow-elevated: 0 6px 20px rgba(0, 0, 0, 0.08);
+  --pcm-shadow-modal: 0 12px 40px rgba(0, 0, 0, 0.12);
+  --pcm-shadow-glow: 0 0 20px rgba(184, 146, 30, 0.08);
+
+  --pcm-overlay: rgba(0, 0, 0, 0.4);
+  --pcm-scrollbar-track: #e8eaef;
+  --pcm-scrollbar-thumb: #b8921e;
+}
+
+/* === SPACING === */
+:root {
+  --pcm-space-xs: 4px;
+  --pcm-space-sm: 8px;
+  --pcm-space-md: 12px;
+  --pcm-space-lg: 16px;
+  --pcm-space-xl: 24px;
+  --pcm-space-2xl: 32px;
+  --pcm-space-3xl: 48px;
+}
+
+/* === BORDER RADIUS === */
+:root {
+  --pcm-radius-sm: 6px;
+  --pcm-radius-md: 8px;
+  --pcm-radius-lg: 12px;
+  --pcm-radius-xl: 16px;
+  --pcm-radius-full: 50%;
+}
+
+/* === TYPOGRAPHY === */
+:root {
+  --pcm-font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --pcm-font-mono: 'SF Mono', 'Consolas', 'Monaco', monospace;
+  --pcm-font-size-xs: 11px;
+  --pcm-font-size-sm: 12px;
+  --pcm-font-size-base: 13px;
+  --pcm-font-size-md: 14px;
+  --pcm-font-size-lg: 16px;
+  --pcm-font-size-xl: 20px;
+  --pcm-font-size-2xl: 28px;
+  --pcm-font-size-3xl: 36px;
+  --pcm-font-weight-regular: 400;
+  --pcm-font-weight-semibold: 600;
+  --pcm-font-weight-bold: 700;
+}
+
+/* === TRANSITIONS === */
+:root {
+  --pcm-transition-fast: 150ms ease;
+  --pcm-transition-normal: 200ms ease;
+  --pcm-transition-slow: 300ms ease;
+  --pcm-transition-theme: 400ms ease;
+  --pcm-transition-spring: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* === MOBILE BREAKPOINTS === */
+@media (max-width: 768px) {
+  :root {
+    --pcm-space-xl: 16px;
+    --pcm-space-2xl: 24px;
+    --pcm-font-size-2xl: 22px;
+    --pcm-font-size-3xl: 28px;
+  }
+}

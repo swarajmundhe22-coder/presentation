@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCM Dashboard - Theme Demo</title>
+  <link rel="stylesheet" href="css/01_pcm-variables.css">
+  <link rel="stylesheet" href="css/03_pcm-components.css">
+  <script src="js/02_pcm-theme-engine.js"></script>
+</head>
+<body class="pcm-app theme-dark">
+  <!-- Skip Link -->
+  <a href="#main" class="pcm-skip-link">Skip to content</a>
+
+  <!-- Header -->
+  <header class="pcm-header" role="banner">
+    <div class="pcm-header-brand">
+      <div class="pcm-header-logo" aria-hidden="true">PCM</div>
+      <span class="pcm-header-title">Predictive Corrosion Modeling</span>
+    </div>
+    <nav class="pcm-header-nav" role="navigation" aria-label="Main navigation">
+      <button class="active" aria-current="page">Dashboard</button>
+      <button>Generate</button>
+      <button>History</button>
+      <button>Sensors</button>
+    </nav>
+    <span class="pcm-header-engine">GIFIP Engine v3.2</span>
+    <button class="pcm-theme-toggle" data-theme-toggle onclick="window.PCMTheme.toggle()" aria-label="Toggle theme">
+      <span class="theme-icon">☀️</span>
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main" style="max-width:1200px;margin:0 auto;padding:24px;">
+    <h2 style="color:var(--pcm-brand-accent);margin-bottom:20px;">Mission Telemetry</h2>
+
+    <!-- Metrics Row -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;">
+      <div class="pcm-metric">
+        <div class="pcm-metric-value" style="color:var(--pcm-brand-accent)">12</div>
+        <div class="pcm-metric-label">Total Reports</div>
+      </div>
+      <div class="pcm-metric">
+        <div class="pcm-metric-value" style="color:var(--pcm-color-danger)">67</div>
+        <div class="pcm-metric-label">Avg Risk Score</div>
+      </div>
+      <div class="pcm-metric">
+        <div class="pcm-metric-value" style="color:var(--pcm-color-success)">5</div>
+        <div class="pcm-metric-label">Live Events</div>
+      </div>
+      <div class="pcm-metric">
+        <div class="pcm-metric-value" style="color:var(--pcm-color-info)">3</div>
+        <div class="pcm-metric-label">Classifications</div>
+      </div>
+    </div>
+
+    <!-- Cards Row -->
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:24px;">
+      <div class="pcm-card">
+        <div class="pcm-card-header">
+          <div class="pcm-card-title">Recent Reports</div>
+        </div>
+        <table class="pcm-table">
+          <thead><tr><th>Asset</th><th>Location</th><th>Classification</th><th>Date</th></tr></thead>
+          <tbody>
+            <tr><td>High-Rise Tower</td><td>Mumbai</td><td><span class="pcm-badge pcm-badge-moderate">MODERATE</span></td><td>17 Jul 2026</td></tr>
+            <tr><td>Bridge Deck</td><td>Delhi</td><td><span class="pcm-badge pcm-badge-high">HIGH</span></td><td>15 Jul 2026</td></tr>
+            <tr><td>Pipeline</td><td>Gujarat</td><td><span class="pcm-badge pcm-badge-low">LOW</span></td><td>12 Jul 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pcm-card">
+        <div class="pcm-card-header">
+          <div class="pcm-card-title">Live Feed <span class="pcm-live-dot" style="margin-left:8px;"></span></div>
+        </div>
+        <div style="font-size:var(--pcm-font-size-sm);color:var(--pcm-text-tertiary);">
+          <div style="padding:8px 0;border-bottom:1px solid var(--pcm-border-subtle);"><span style="color:var(--pcm-brand-accent);font-weight:600;">report_generated</span> sim-1784231 <span style="color:var(--pcm-text-muted);">High-Rise Tower</span></div>
+          <div style="padding:8px 0;border-bottom:1px solid var(--pcm-border-subtle);"><span style="color:var(--pcm-brand-accent);font-weight:600;">sensor_data</span> temp-001 <span style="color:var(--pcm-text-muted);">28.5 C</span></div>
+          <div style="padding:8px 0;"><span style="color:var(--pcm-brand-accent);font-weight:600;">report_generated</span> sim-1784199 <span style="color:var(--pcm-text-muted);">Bridge Deck</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress & Badges Demo -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="pcm-card">
+        <div class="pcm-card-title" style="margin-bottom:16px;">Risk Distribution</div>
+        <div style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:var(--pcm-font-size-xs);color:var(--pcm-text-muted);">HIGH</span><span style="font-size:var(--pcm-font-size-xs);color:var(--pcm-text-muted);">40%</span></div>
+          <div class="pcm-progress"><div class="pcm-progress-bar danger" style="width:40%;"></div></div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:var(--pcm-font-size-xs);color:var(--pcm-text-muted);">MODERATE</span><span style="font-size:var(--pcm-font-size-xs);color:var(--pcm-text-muted);">35%</span></div>
+          <div class="pcm-progress"><div class="pcm-progress-bar warning" style="width:35%;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:var(--pcm-font-size-xs);color:var(--pcm-text-muted);">LOW</span><span style="font-size:var(--pcm-font-size-xs);color:var(--pcm-text-muted);">25%</span></div>
+          <div class="pcm-progress"><div class="pcm-progress-bar success" style="width:25%;"></div></div>
+        </div>
+      </div>
+      <div class="pcm-card">
+        <div class="pcm-card-title" style="margin-bottom:16px;">All Badge Styles</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+          <span class="pcm-badge pcm-badge-critical">CRITICAL</span>
+          <span class="pcm-badge pcm-badge-high">HIGH</span>
+          <span class="pcm-badge pcm-badge-moderate">MODERATE</span>
+          <span class="pcm-badge pcm-badge-low">LOW</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+          <button class="pcm-btn pcm-btn-primary">Primary</button>
+          <button class="pcm-btn pcm-btn-outline">Outline</button>
+          <button class="pcm-btn pcm-btn-danger pcm-btn-sm">Danger</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <div class="pcm-shimmer" style="width:100px;height:20px;border-radius:4px;"></div>
+          <div class="pcm-shimmer" style="width:80px;height:20px;border-radius:4px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

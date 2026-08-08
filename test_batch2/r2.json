@@ -1,0 +1,70 @@
+{
+  "asset": "Mumbai High-Rise Tower",
+  "location": "Mumbai, India",
+  "classification": "MODERATE",
+  "risk_score": 62,
+  "health_index": 71,
+  "remaining_life": "8.2 years",
+  "confidence": 87,
+  "iso_category": "C4",
+  "annual_rate": 0.0625,
+  "dry_rate": 0.045,
+  "monsoon_rate": 0.089,
+  "asset_type": "High-Rise Commercial Building",
+  "year_constructed": "2015",
+  "design_life": "50 years",
+  "exposure_class": "XC3/XD1 (Coastal Urban)",
+  "materials": [
+    {"name": "Carbon Steel", "role": "Primary Structure", "susceptibility": "HIGH", "rate": 0.0625, "contribution": 45.0, "risk": 72},
+    {"name": "Galvanized Steel", "role": "Cladding", "susceptibility": "MODERATE", "rate": 0.0320, "contribution": 20.0, "risk": 45},
+    {"name": "Aluminum 6061", "role": "Window Frames", "susceptibility": "LOW", "rate": 0.0180, "contribution": 15.0, "risk": 28},
+    {"name": "Copper", "role": "Electrical", "susceptibility": "LOW", "rate": 0.0120, "contribution": 10.0, "risk": 18},
+    {"name": "Stainless 316", "role": "Fasteners", "susceptibility": "LOW", "rate": 0.0080, "contribution": 7.0, "risk": 12},
+    {"name": "Concrete Rebar", "role": "Reinforcement", "susceptibility": "MODERATE", "rate": 0.0450, "contribution": 3.0, "risk": 55}
+  ],
+  "environment": [
+    {"param": "Temperature", "value": "27.3 C", "range": "18-35 C", "impact": "MODERATE"},
+    {"param": "Relative Humidity", "value": "72%", "range": "45-95%", "impact": "HIGH"},
+    {"param": "Rainfall", "value": "2,200 mm/yr", "range": "1,500-3,000", "impact": "HIGH"},
+    {"param": "SO2 Concentration", "value": "12 ug/m3", "range": "5-25 ug/m3", "impact": "MODERATE"},
+    {"param": "Chloride Deposition", "value": "35 mg/m2/day", "range": "10-80 mg/m2/day", "impact": "MODERATE"},
+    {"param": "pH (Rain)", "value": "5.8", "range": "4.5-6.5", "impact": "MODERATE"},
+    {"param": "Solar Radiation", "value": "5.2 kWh/m2/day", "range": "3-7 kWh/m2/day", "impact": "LOW"},
+    {"param": "Wind Speed", "value": "12 km/h", "range": "5-25 km/h", "impact": "LOW"}
+  ],
+  "recent": [
+    {"name": "Andheri Bridge", "location": "Mumbai", "iso": "C4", "life": "6.1 yr", "date": "2026-06-15", "risk": "HIGH"},
+    {"name": "Worli Sea Link", "location": "Mumbai", "iso": "C5", "life": "4.8 yr", "date": "2026-05-20", "risk": "CRITICAL"},
+    {"name": "Bandra Station", "location": "Mumbai", "iso": "C3", "life": "12.3 yr", "date": "2026-04-10", "risk": "LOW"},
+    {"name": "Dadar Flyover", "location": "Mumbai", "iso": "C4", "life": "7.5 yr", "date": "2026-03-05", "risk": "MODERATE"}
+  ],
+  "key_findings": [
+    "Carbon steel structure shows accelerated corrosion during monsoon",
+    "ISO C4 classification confirms high corrosivity environment",
+    "RUL of 8.2 years assumes current degradation rate",
+    "Cathodic protection recommended for foundation elements",
+    "Annual inspection cycle recommended for coastal exposure"
+  ],
+  "environmental_drivers": [
+    {"title": "High Humidity (72%)", "text": "Persistent moisture accelerates electrochemical reactions."},
+    {"title": "Heavy Rainfall (2,200 mm/yr)", "text": "Monsoon conditions create cyclic wet-dry exposure."},
+    {"title": "Chloride Deposition (35 mg/m2/day)", "text": "Coastal proximity introduces chloride ions."}
+  ],
+  "recommendations": [
+    {"priority": "Immediate", "text": "Apply zinc-rich primer to exposed carbon steel."},
+    {"priority": "Short-term", "text": "Install cathodic protection for foundations."},
+    {"priority": "Medium-term", "text": "Replace galvanized cladding with aluminum."},
+    {"priority": "Long-term", "text": "Implement SHM with embedded sensors."},
+    {"priority": "Ongoing", "text": "Quarterly inspection with annual UT measurements."}
+  ],
+  "limitations": [
+    "Predictions assume constant environmental conditions",
+    "Micro-climatic variations may produce localized higher rates",
+    "Coating degradation models are simplified"
+  ],
+  "confidence_metrics": [
+    {"metric": "Overall Confidence", "value": "87%", "assessment": "High"},
+    {"metric": "Data Quality", "value": "85%", "assessment": "Good"},
+    {"metric": "Model Accuracy", "value": "92%", "assessment": "Excellent"}
+  ]
+}

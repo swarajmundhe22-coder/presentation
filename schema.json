@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Predictive Corrosion Modeling Report Data",
+  "description": "Schema for validating report_data.json input files for the PDF report generator",
+  "type": "object",
+  "required": ["asset", "location", "classification", "risk_score", "health_index", "remaining_life", "confidence", "iso_category", "annual_rate", "dry_rate", "monsoon_rate", "materials", "environment", "recent"],
+  "properties": {
+    "report_id": {"type": "string", "description": "Unique report identifier (auto-generated if missing)"},
+    "date": {"type": "string", "description": "Report date (auto-generated if missing)"},
+    "time": {"type": "string", "description": "Report time UTC (auto-generated if missing)"},
+    "doc_hash": {"type": "string", "description": "SHA-256 document hash (auto-generated if missing)"},
+    "asset": {"type": "string", "minLength": 1, "description": "Name of the assessed asset"},
+    "location": {"type": "string", "minLength": 1, "description": "Geographic location of the asset"},
+    "classification": {"type": "string", "enum": ["LOW", "MODERATE", "HIGH", "CRITICAL"], "description": "Overall risk classification"},
+    "risk_score": {"type": "number", "minimum": 0, "maximum": 100, "description": "Composite risk score (0-100)"},
+    "health_index": {"type": "number", "minimum": 0, "maximum": 100, "description": "Structural health index (0-100%)"},
+    "remaining_life": {"type": "string", "description": "Estimated remaining useful life"},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 100, "description": "Overall confidence level (0-100%)"},
+    "iso_category": {"type": "string", "enum": ["C1", "C2", "C3", "C4", "C5", "CX"], "description": "ISO 9223 corrosivity category"},
+    "annual_rate": {"type": "number", "minimum": 0, "description": "Annual corrosion rate in mm/yr"},
+    "dry_rate": {"type": "number", "minimum": 0, "description": "Dry season corrosion rate in mm/yr"},
+    "monsoon_rate": {"type": "number", "minimum": 0, "description": "Monsoon season corrosion rate in mm/yr"},
+    "asset_type": {"type": "string", "description": "Type of asset (e.g., High-Rise Commercial Building)"},
+    "year_constructed": {"type": "string", "description": "Year the asset was constructed"},
+    "design_life": {"type": "string", "description": "Designed operational lifespan"},
+    "exposure_class": {"type": "string", "description": "Exposure classification (e.g., XC3/XD1)"},
+    "materials": {
+      "type": "array",
+      "minItems": 1,
+      "description": "List of materials in the asset",
+      "items": {
+        "type": "object",
+        "required": ["name", "role", "susceptibility", "rate", "contribution", "risk"],
+        "properties": {
+          "name": {"type": "string"},
+          "role": {"type": "string"},
+          "susceptibility": {"type": "string", "enum": ["LOW", "MODERATE", "HIGH"]},
+          "rate": {"type": "number", "minimum": 0},
+          "contribution": {"type": "number", "minimum": 0, "maximum": 100},
+          "risk": {"type": "number", "minimum": 0, "maximum": 100}
+        }
+      }
+    },
+    "environment": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Environmental parameters",
+      "items": {
+        "type": "object",
+        "required": ["param", "value", "range", "impact"],
+        "properties": {
+          "param": {"type": "string"},
+          "value": {"type": "string"},
+          "range": {"type": "string"},
+          "impact": {"type": "string", "enum": ["LOW", "MODERATE", "HIGH"]}
+        }
+      }
+    },
+    "recent": {
+      "type": "array",
+      "description": "Recent assessments for comparison",
+      "items": {
+        "type": "object",
+        "required": ["name", "location", "iso", "life", "date", "risk"],
+        "properties": {
+          "name": {"type": "string"},
+          "location": {"type": "string"},
+          "iso": {"type": "string"},
+          "life": {"type": "string"},
+          "date": {"type": "string"},
+          "risk": {"type": "string", "enum": ["LOW", "MODERATE", "HIGH", "CRITICAL"]}
+        }
+      }
+    },
+    "key_findings": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Key findings for executive summary"
+    },
+    "environmental_drivers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "text"],
+        "properties": {
+          "title": {"type": "string"},
+          "text": {"type": "string"}
+        }
+      },
+      "description": "Key environmental drivers"
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["priority", "text"],
+        "properties": {
+          "priority": {"type": "string"},
+          "text": {"type": "string"}
+        }
+      },
+      "description": "Recommended actions"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Report limitations"
+    },
+    "confidence_metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["metric", "value", "assessment"],
+        "properties": {
+          "metric": {"type": "string"},
+          "value": {"type": "string"},
+          "assessment": {"type": "string"}
+        }
+      },
+      "description": "Confidence metrics table"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,19 @@
+# Ruff configuration for PCM backend
+line-length = 120
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "I", "N", "UP", "S", "B", "A", "C4", "DTZ", "T20", "SIM", "TCH", "PLC", "PLE", "PLW"]
+ignore = ["E501", "S101", "S603", "S607"]
+
+[lint.per-file-ignores]
+"app/algorithms/__init__.py" = ["F401", "F403"]
+"tests/**" = ["S101"]
+
+[lint.isort]
+known-first-party = ["app"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCM - Report Generator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f0f1a;color:#e0e0e0;min-height:100vh}
+.header{background:linear-gradient(135deg,#1a1a2e,#16213e);padding:18px 30px;border-bottom:2px solid #c9a227;display:flex;align-items:center;gap:12px}
+.header h1{font-size:17px;color:#fff}.header .eng{font-size:10px;color:#6c757d;margin-left:auto}
+.ct{max-width:960px;margin:20px auto;padding:0 16px}
+.card{background:#1a1a2e;border:1px solid #2a2a3e;border-radius:10px;padding:22px;margin-bottom:14px}
+.card h2{font-size:14px;color:#c9a227;margin-bottom:12px;border-bottom:1px solid #2a2a3e;padding-bottom:6px}
+.fg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fg .s2{grid-column:span 2}
+.fg .s3{grid-column:span 3}
+.fg label{font-size:10px;color:#6c757d;text-transform:uppercase;letter-spacing:.4px}
+.fg input,.fg select{width:100%;background:#0f0f1a;border:1px solid #2a2a3e;border-radius:5px;padding:7px 9px;color:#e0e0e0;font-size:12px}
+.fg input:focus,.fg select:focus{outline:none;border-color:#c9a227}
+.fg input.bad{border-color:#dc3545}
+.fg .err{color:#dc3545;font-size:9px;margin-top:1px}
+.btn{padding:9px 18px;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+.bp{background:linear-gradient(135deg,#c9a227,#d4af37);color:#1a1a2e}
+.bp:hover{transform:translateY(-1px);box-shadow:0 3px 12px rgba(201,162,39,.3)}
+.bs{background:#2a2a3e;color:#e0e0e0;border:1px solid #3a3a4e}
+.bs:hover{background:#3a3a4e}
+.bd{background:#dc3545;color:#fff;font-size:10px;padding:3px 7px}
+.br{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.st{margin-top:8px;padding:8px;border-radius:6px;font-size:11px;display:none}
+.st.ok{display:block;background:#1a3a1a;border:1px solid #28a745;color:#28a745}
+.st.er{display:block;background:#3a1a1a;border:1px solid #dc3545;color:#dc3545}
+.st.bu{display:block;background:#1a1a2e;border:1px solid #c9a227;color:#c9a227}
+.tb{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:6px}
+.ai{background:#0f0f1a;border:1px solid #2a2a3e;border-radius:5px;padding:5px 8px;color:#e0e0e0;font-size:10px;font-family:monospace;width:240px}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{background:#0f0f1a;color:#c9a227;padding:5px 7px;text-align:left;font-size:9px;text-transform:uppercase}
+td{padding:3px 5px;border-bottom:1px solid #2a2a3e}
+td input,td select{width:100%;font-size:10px;padding:3px 5px;background:#0f0f1a;border:1px solid #2a2a3e;border-radius:3px;color:#e0e0e0}
+.ab{background:#0f0f1a;color:#c9a227;border:1px dashed #c9a227;border-radius:5px;padding:5px;cursor:pointer;font-size:10px;text-align:center;margin-top:5px}
+.ab:hover{background:#1a1a2e}
+@media(max-width:700px){.fg{grid-template-columns:1fr}.fg .s2,.fg .s3{grid-column:span 1}}
+</style>
+</head>
+<body>
+<div class="header">
+<svg width="26" height="26" viewBox="0 0 100 100"><polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="none" stroke="#c9a227" stroke-width="3" stroke-dasharray="8,4"/><polygon points="50,15 83,32.5 83,67.5 50,85 17,67.5 17,32.5" fill="none" stroke="#c9a227" stroke-width="2"/><polygon points="50,25 73,37.5 73,62.5 50,75 27,62.5 27,37.5" fill="none" stroke="#c9a227" stroke-width="1.5"/><circle cx="50" cy="50" r="5" fill="#dc3545"/><text x="50" y="68" text-anchor="middle" fill="#c9a227" font-size="14" font-weight="bold">PCM</text></svg>
+<h1>PREDICTIVE CORROSION MODELING</h1>
+<span class="eng">GIFIP ENGINE V3.2</span>
+</div>
+<div class="ct">
+<div class="tb"><div><label style="font-size:10px;color:#6c757d">API KEY</label><br><input type="password" id="ak" class="ai" value="dev-key-change-me"></div><div style="display:flex;gap:6px"><button class="btn bs" onclick="loadS()">Load Sample</button></div></div>
+<div class="card"><h2>Asset Information</h2><div class="fg">
+<div class="fg"><label>Asset Name *</label><input type="text" id="i_asset"><div class="err" id="e_asset"></div></div>
+<div><label>Location *</label><input type="text" id="i_location"><div class="err" id="e_location"></div></div>
+<div><label>Classification *</label><select id="i_class"><option>LOW</option><option selected>MODERATE</option><option>HIGH</option><option>CRITICAL</option></select></div>
+<div><label>ISO Category *</label><select id="i_iso"><option>C1</option><option>C2</option><option>C3</option><option selected>C4</option><option>C5</option><option>CX</option></select></div>
+<div><label>Risk Score (0-100) *</label><input type="number" id="i_risk" min="0" max="100"><div class="err" id="e_risk"></div></div>
+<div><label>Health Index (%) *</label><input type="number" id="i_health" min="0" max="100"></div>
+<div><label>Remaining Life *</label><input type="text" id="i_life"><div class="err" id="e_life"></div></div>
+<div><label>Confidence (%) *</label><input type="number" id="i_conf" min="0" max="100"></div>
+<div><label>Annual Rate *</label><input type="number" id="i_annual" step="0.0001" min="0"></div>
+<div><label>Dry Rate *</label><input type="number" id="i_dry" step="0.0001" min="0"></div>
+<div><label>Monsoon Rate *</label><input type="number" id="i_mon" step="0.0001" min="0"></div>
+<div><label>Asset Type</label><input type="text" id="i_type"></div>
+</div></div>
+<div class="card"><h2>Materials</h2><table><thead><tr><th>Name</th><th>Role</th><th>Susceptibility</th><th>Rate</th><th>Contrib%</th><th>Risk</th><th></th></tr></thead><tbody id="mtb"></tbody></table><button class="ab" onclick="am()">+ Add Material</button></div>
+<div class="card"><h2>Environment</h2><table><thead><tr><th>Parameter</th><th>Value</th><th>Range</th><th>Impact</th><th></th></tr></thead><tbody id="etb"></tbody></table><button class="ab" onclick="ae()">+ Add Parameter</button></div>
+<div class="card"><h2>Generate Report</h2><div class="br"><button class="btn bp" onclick="go()">Generate PDF</button><button class="btn bs" onclick="goB()">Batch (2x) ZIP</button></div><div id="st" class="st"></div></div>
+</div>
+<script>
+let M=[{n:'Carbon Steel',r:'Primary Structure',s:'HIGH',rt:.0625,c:45,rs:72}];
+let E=[{p:'Temperature',v:'27.3 C',rg:'18-35 C',i:'MODERATE'}];
+function rM(){document.getElementById('mtb').innerHTML=M.map((m,i)=>'<tr><td><input value="'+m.n+'" onchange="M['+i+'].n=this.value"></td><td><input value="'+m.r+'" onchange="M['+i+'].r=this.value"></td><td><select onchange="M['+i+'].s=this.value"><option'+(m.s=='LOW'?' selected':'')+'>LOW</option><option'+(m.s=='MODERATE'?' selected':'')+'>MODERATE</option><option'+(m.s=='HIGH'?' selected':'')+'>HIGH</option></select></td><td><input type="number" step="0.0001" value="'+m.rt+'" onchange="M['+i+'].rt=+this.value"></td><td><input type="number" value="'+m.c+'" onchange="M['+i+'].c=+this.value"></td><td><input type="number" value="'+m.rs+'" onchange="M['+i+'].rs=+this.value"></td><td><button class="bd" onclick="M.splice('+i+',1);rM()">X</button></td></tr>').join('')}
+function am(){M.push({n:'',r:'',s:'MODERATE',rt:0,c:0,rs:0});rM()}
+function rE(){document.getElementById('etb').innerHTML=E.map((e,i)=>'<tr><td><input value="'+e.p+'" onchange="E['+i+'].p=this.value"></td><td><input value="'+e.v+'" onchange="E['+i+'].v=this.value"></td><td><input value="'+e.rg+'" onchange="E['+i+'].rg=this.value"></td><td><select onchange="E['+i+'].i=this.value"><option'+(e.i=='LOW'?' selected':'')+'>LOW</option><option'+(e.i=='MODERATE'?' selected':'')+'>MODERATE</option><option'+(e.i=='HIGH'?' selected':'')+'>HIGH</option></select></td><td><button class="bd" onclick="E.splice('+i+',1);rE()">X</button></td></tr>').join('')}
+function ae(){E.push({p:'',v:'',rg:'',i:'MODERATE'});rE()}
+function gv(id){return document.getElementById(id).value}
+function se(id,msg){const e=document.getElementById(id);if(e)e.textContent=msg}
+function cl(id){const e=document.getElementById(id);if(e)e.classList.remove('bad')}
+function bd(id){const e=document.getElementB

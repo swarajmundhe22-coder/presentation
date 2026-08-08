@@ -1,0 +1,61 @@
+{
+  "name": "Predictive Corrosion Modeling",
+  "short_name": "PCM",
+  "description": "Enterprise-grade predictive corrosion analysis platform with AI-powered predictions",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07080d",
+  "theme_color": "#07080d",
+  "orientation": "any",
+  "scope": "/",
+  "lang": "en",
+  "categories": [
+    "business",
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Run Simulation",
+      "url": "/simulations",
+      "description": "Start a new corrosion simulation"
+    },
+    {
+      "name": "Dashboard",
+      "url": "/dashboard",
+      "description": "View corrosion analytics dashboard"
+    },
+    {
+      "name": "Materials",
+      "url": "/materials",
+      "description": "Browse 200+ engineering materials"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "generated": "2026-07-20T08:33:26.536115+00:00",
+  "total": 2,
+  "results": [
+    {
+      "file": "report1.json",
+      "status": "OK",
+      "output": "sim-1784231071492.pdf"
+    },
+    {
+      "file": "report2.json",
+      "status": "OK",
+      "output": "sim-1784231071492.pdf"
+    }
+  ]
+}

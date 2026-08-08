@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://theonlookers.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://theonlookers.com/dashboard</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://theonlookers.com/simulations</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://theonlookers.com/simulations/compare</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theonlookers.com/materials</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theonlookers.com/infrastructure</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theonlookers.com/environments</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://theonlookers.com/intelligence</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theonlookers.com/copilot</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theonlookers.com/corrosion-atlas</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://theonlookers.com/reports</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theonlookers.com/projects</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://theonlookers.com/dossier</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://theonlookers.com/consortium</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://theonlookers.com/ops</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://theonlookers.com/billing</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://theonlookers.com/visualization/mission-control</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://theonlookers.com/visualization/global-risk-atlas</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://theonlookers.com/expertise</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://theonlookers.com/credibility</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://theonlookers.com/about</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://theonlookers.com/sitemap-page</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://theonlookers.com/terms-of-service</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://theonlookers.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://theonlookers.com/ip-policy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://theonlookers.com/cookie-policy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://theonlookers.com/acceptable-use</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://theonlookers.com/accessibility</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://theonlookers.com/refund-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://theonlookers.com/security</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://theonlookers.com/auth/login</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://theonlookers.com/auth/register</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+</urlset>

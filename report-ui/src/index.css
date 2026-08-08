@@ -1,0 +1,4 @@
+/* PCM Theme System - minimal overrides */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--pcm-scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--pcm-scrollbar-thumb); border-radius: 3px; }

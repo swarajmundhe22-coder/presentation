@@ -1,0 +1,13 @@
+# Robots.txt for Predictive Corrosion Modeling
+# https://predictive-corrosion-modeling.vercel.app
+
+User-agent: *
+Allow: /
+Disallow: /auth/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /billing/
+Disallow: /_next/
+
+# Sitemap
+Sitemap: https://predictive-corrosion-modeling.vercel.app/sitemap.xml

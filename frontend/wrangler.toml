@@ -1,0 +1,9 @@
+name = "pcm-app"
+main = ".open-next/worker.js"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Static assets served by Workers Assets
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"

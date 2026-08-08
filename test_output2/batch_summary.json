@@ -1,0 +1,17 @@
+{
+  "total": 2,
+  "success": 2,
+  "failed": 0,
+  "files": [
+    {
+      "file": "r1.json",
+      "output": "test_output2\\sim-1784538313543.pdf",
+      "status": "success"
+    },
+    {
+      "file": "r2.json",
+      "output": "test_output2\\sim-1784538313639.pdf",
+      "status": "success"
+    }
+  ]
+}
